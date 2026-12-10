@@ -2,7 +2,6 @@ const dialog = document.querySelector('#courses-dialog');
 const search = document.querySelector('#course-search');
 const statusLine = document.querySelector('.search-status');
 const empty = document.querySelector('.empty');
-const mobileMenu = document.querySelector('.mobile-nav');
 const reader = dialog.querySelector('.reader-page');
 const baseTitle = document.title;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -183,14 +182,6 @@ document.querySelector('#reset-search').addEventListener('click', () => {
   search.value = '';
   filterCourses();
   search.focus();
-});
-mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) mobileMenu.open = false; });
-document.addEventListener('click', e => { if (!mobileMenu.contains(e.target)) mobileMenu.open = false; });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && mobileMenu.open) {
-    mobileMenu.open = false;
-    mobileMenu.querySelector('summary').focus();
-  }
 });
 
 const schedule = document.querySelector('.schedule');
